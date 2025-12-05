@@ -1,0 +1,37 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Customer {
+  id        String           @id @default(uuid())
+  email     String           @unique
+  password  String
+  name      String
+  createdAt DateTime         @default(now())
+  updatedAt DateTime         @updatedAt
+
+  orders    CustomerOrder[]
+}
+
+model CustomerOrder {
+  id              String      @id @default(uuid())
+  customerId      String
+  externalOrderId String
+  total           Decimal     @db.Decimal(10, 2)
+  status          OrderStatus
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+
+  customer Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+}
+
+enum OrderStatus {
+  PENDING
+  PAID
+  CANCELLED
+}

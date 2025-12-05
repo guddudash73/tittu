@@ -1,0 +1,33 @@
+{
+  "name": "tittu",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "npm@11.6.2",
+  "description": "",
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "workspaces": [
+    "services/product-order-service",
+    "services/customer-auth-service",
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "turbo run dev",
+    "dev:product": "turbo run dev --filter=product-order-service",
+    "dev:customer": "turbo run dev --filter=customer-auth-service",
+    "dev:frontend": "turbo run dev --filter=frontend",
+    "build": "turbo run build",
+    "build:product": "turbo run build --filter=product-order-service",
+    "build:customer": "turbo run build --filter=customer-auth-service",
+    "lint": "turbo run lint",
+    "lint:root": "eslint . --ext .ts",
+    "test": "turbo run test"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.13.0",
+    "eslint": "^9.13.0",
+    "turbo": "^2.6.3",
+    "typescript": "^5.6.0"
+  }
+}
