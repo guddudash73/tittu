@@ -1,10 +1,4 @@
-import {
-  IsArray,
-  IsNotEmpty,
-  IsPositive,
-  IsUUID,
-  ValidateNested,
-} from 'class-validator';
+import { IsArray, IsPositive, IsUUID, ValidateNested } from 'class-validator';
 import { Type } from 'class-transformer';
 
 class OrderItemInput {
@@ -16,9 +10,6 @@ class OrderItemInput {
 }
 
 export class CreateOrderDto {
-  @IsUUID()
-  customerId!: string;
-
   @IsArray()
   @ValidateNested({ each: true })
   @Type(() => OrderItemInput)

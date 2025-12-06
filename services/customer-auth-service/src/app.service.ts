@@ -10,7 +10,6 @@ import { CustomersModule } from './customers/customers.module';
     }),
     PrismaModule,
     CustomersModule,
-    // AuthModule to be added on Day 2
   ],
 })
 export class AppModule {}
